@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asteroid belt: HTML map tag demo</title>
+<meta name="description" content="Asteroid belt facts, opened from an HTML image map area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<main class="object">
+  <div class="wrap">
+    <a class="back" href="../index.html">← Back to the Solar System</a>
+    <article class="obj">
+      <figure class="obj-img"><img src="../assets/objects/asteroids.svg" width="600" height="600" alt="Illustration of Asteroid belt"></figure>
+      <div class="obj-text">
+        <p class="kicker">Small bodies</p>
+        <h1>Asteroid belt</h1>
+        <p class="lead">Millions of rocky fragments between Mars and Jupiter.</p>
+        <dl class="stats">
+          <div><dt>Distance from the Sun</dt><dd>2.2 to 3.2 AU</dd></div>
+          <div><dt>Largest object</dt><dd>Ceres, about 940 km</dd></div>
+          <div><dt>Second largest</dt><dd>Vesta, about 525 km</dd></div>
+          <div><dt>Total mass</dt><dd>Less than the Moon's</dd></div>
+        </dl>
+        <p>The belt is made of material left over from the formation of the planets. Ceres is big enough to count as a dwarf planet.</p>
+        <p>Despite how films show it, the belt is mostly empty space. Spacecraft cross it without having to dodge anything.</p>
+        <div class="via">
+          <p>You got here by clicking this <code>&lt;area&gt;</code>, a <strong>poly</strong>. No JavaScript involved.</p>
+          <pre><code>&lt;area shape="poly" coords="370,4,410,64,438,129,456,199,462,270,456,341,438,411,410,476,370,536,339,511,374,457,401,398,417,335,422,270,417,205,401,142,374,83,339,29"
+      href="objects/asteroids.html" alt="Asteroid belt"&gt;</code></pre>
+        </div>
+        <nav class="pager" aria-label="Other objects">
+          <a href="mars.html">← Mars</a>
+          <a href="jupiter.html">Jupiter →</a>
+        </nav>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

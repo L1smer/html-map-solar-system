@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize pitfall: HTML map tag demo</title>
+<meta name="description" content="Why HTML image map coordinates break when an image is resized, and how an SVG overlay fixes it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="pitfall">
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to the Solar System</a>
+    <h1>The resize pitfall: <code>coords</code> do not scale</h1>
+    <p class="lead">Area coordinates are fixed pixels of the original image. At 100% the image is shown at its natural 960px and everything lines up. Drag the slider: the first image is a plain <code>&lt;map&gt;</code> and its dashed outlines show where the browser really listens for clicks. The second is an inline SVG overlay with the same coordinates, which scales with its <code>viewBox</code>.</p>
+    <label class="slider" for="size">Image width <output id="size-out">100%</output></label>
+    <input type="range" id="size" min="35" max="100" value="100">
+    <p class="note swipe">On a small screen the images keep their real size, so swipe them sideways to see the rest.</p>
+    <div class="compare">
+      <div>
+        <h2 class="bad">Plain &lt;map&gt;: hotspots stay at 960px coordinates</h2>
+        <div class="pan">
+        <figure class="test raw" id="raw">
+          <img src="assets/solar-system.svg" width="960" height="540" usemap="#solar-raw" alt="Solar System, unscaled image map test">
+          <map name="solar-raw" id="raw-map">
+            <area shape="circle" coords="30,270,110" href="objects/sun.html" alt="The Sun" data-id="sun">
+            <area shape="circle" coords="190,270,14" href="objects/mercury.html" alt="Mercury" data-id="mercury">
+            <area shape="circle" coords="245,270,17" href="objects/venus.html" alt="Venus" data-id="venus">
+            <area shape="circle" coords="305,270,18" href="objects/earth.html" alt="Earth" data-id="earth">
+            <area shape="circle" coords="365,270,15" href="objects/mars.html" alt="Mars" data-id="mars">
+            <area shape="poly" coords="370,4,410,64,438,129,456,199,462,270,456,341,438,411,410,476,370,536,339,511,374,457,401,398,417,335,422,270,417,205,401,142,374,83,339,29" href="objects/asteroids.html" alt="Asteroid belt" data-id="asteroids">
+            <area shape="circle" coords="540,270,44" href="objects/jupiter.html" alt="Jupiter" data-id="jupiter">
+            <area shape="rect" coords="609,236,741,304" href="objects/saturn.html" alt="Saturn" data-id="saturn">
+            <area shape="circle" coords="795,270,27" href="objects/uranus.html" alt="Uranus" data-id="uranus">
+            <area shape="circle" coords="885,270,26" href="objects/neptune.html" alt="Neptune" data-id="neptune">
+            <area shape="poly" coords="751,108,746,88,926,39,934,70" href="objects/comet.html" alt="Comet" data-id="comet">
+          </map>
+          <svg class="overlay fixed" width="960" height="540" aria-hidden="true" focusable="false">
+            <circle class="hs" data-id="sun" cx="30" cy="270" r="110"/>
+            <circle class="hs" data-id="mercury" cx="190" cy="270" r="14"/>
+            <circle class="hs" data-id="venus" cx="245" cy="270" r="17"/>
+            <circle class="hs" data-id="earth" cx="305" cy="270" r="18"/>
+            <circle class="hs" data-id="mars" cx="365" cy="270" r="15"/>
+            <polygon class="hs" data-id="asteroids" points="370,4 410,64 438,129 456,199 462,270 456,341 438,411 410,476 370,536 339,511 374,457 401,398 417,335 422,270 417,205 401,142 374,83 339,29"/>
+            <circle class="hs" data-id="jupiter" cx="540" cy="270" r="44"/>
+            <rect class="hs" data-id="saturn" x="609" y="236" width="132" height="68"/>
+            <circle class="hs" data-id="uranus" cx="795" cy="270" r="27"/>
+            <circle class="hs" data-id="neptune" cx="885" cy="270" r="26"/>
+            <polygon class="hs" data-id="comet" points="751,108 746,88 926,39 934,70"/>
+          </svg>
+        </figure>
+        </div>
+        <p class="hit">You hit: <strong id="raw-hit">nothing yet</strong></p>
+      </div>
+      <div>
+        <h2 class="good">Inline SVG with &lt;a&gt;: hotspots scale</h2>
+        <div class="pan">
+        <figure class="test" id="vec">
+          <svg viewBox="0 0 960 540" role="group" aria-label="Solar System, scalable SVG version">
+            <image href="assets/solar-system.svg" width="960" height="540"/>
+            <a href="objects/sun.html" aria-label="The Sun" data-id="sun"><circle class="vs" data-id="sun" cx="30" cy="270" r="110"/></a>
+            <a href="objects/mercury.html" aria-label="Mercury" data-id="mercury"><circle class="vs" data-id="mercury" cx="190" cy="270" r="14"/></a>
+            <a href="objects/venus.html" aria-label="Venus" data-id="venus"><circle class="vs" data-id="venus" cx="245" cy="270" r="17"/></a>
+            <a href="objects/earth.html" aria-label="Earth" data-id="earth"><circle class="vs" data-id="earth" cx="305" cy="270" r="18"/></a>
+            <a href="objects/mars.html" aria-label="Mars" data-id="mars"><circle class="vs" data-id="mars" cx="365" cy="270" r="15"/></a>
+            <a href="objects/asteroids.html" aria-label="Asteroid belt" data-id="asteroids"><polygon class="vs" data-id="asteroids" points="370,4 410,64 438,129 456,199 462,270 456,341 438,411 410,476 370,536 339,511 374,457 401,398 417,335 422,270 417,205 401,142 374,83 339,29"/></a>
+            <a href="objects/jupiter.html" aria-label="Jupiter" data-id="jupiter"><circle class="vs" data-id="jupiter" cx="540" cy="270" r="44"/></a>
+            <a href="objects/saturn.html" aria-label="Saturn" data-id="saturn"><rect class="vs" data-id="saturn" x="609" y="236" width="132" height="68"/></a>
+            <a href="objects/uranus.html" aria-label="Uranus" data-id="uranus"><circle class="vs" data-id="uranus" cx="795" cy="270" r="27"/></a>
+            <a href="objects/neptune.html" aria-label="Neptune" data-id="neptune"><circle class="vs" data-id="neptune" cx="885" cy="270" r="26"/></a>
+            <a href="objects/comet.html" aria-label="Comet" data-id="comet"><polygon class="vs" data-id="comet" points="751,108 746,88 926,39 934,70"/></a>
+          </svg>
+        </figure>
+        </div>
+        <p class="hit">You hit: <strong id="vec-hit">nothing yet</strong></p>
+      </div>
+    </div>
+    <p class="note">In this test, clicks only report what was hit. On the main page they open the object's page.</p>
+
+    <h2 class="sub">How to fix it</h2>
+    <ul class="traps">
+      <li><strong>Rescale the coordinates with JavaScript.</strong> Keep the originals, multiply them by <code>renderedWidth / 960</code> inside a <code>ResizeObserver</code>. The main page does exactly that so it works on phones.</li>
+      <li><strong>Or switch to an inline SVG overlay.</strong> <code>circle</code>, <code>rect</code> and <code>polygon</code> take the same numbers as <code>&lt;area&gt;</code>, and the <code>viewBox</code> scales them for free.</li>
+    </ul>
+    <h2 class="sub">More traps worth knowing</h2>
+    <ul class="traps">
+      <li><strong>Areas cannot be styled.</strong> No <code>:hover</code> border, no background. Users get no hint that a region is clickable unless you add one.</li>
+      <li><strong><code>alt</code> is required on every area with an <code>href</code>.</strong> It is the link's accessible name. Without it, screen readers announce an unnamed link.</li>
+      <li><strong>Small things need big hit areas.</strong> Mercury is drawn 12px wide but its area is 28px wide. WCAG 2.2 asks for at least 24 × 24 CSS pixels, and shrinking the image shrinks the target too.</li>
+      <li><strong>Source order is tab order.</strong> Write areas in the order people should visit them.</li>
+      <li><strong>A typo fails silently.</strong> If <code>usemap</code> lacks the <code>#</code> or the names differ, the image just stops being clickable, with no error.</li>
+    </ul>
+  </div>
+</main>
+<script src="pitfall.js"></script>
+</body>
+</html>

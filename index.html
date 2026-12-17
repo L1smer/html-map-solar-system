@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The HTML map tag, explained with the Solar System</title>
+<meta name="description" content="One image of the Solar System where every planet is an HTML area link. Click an object to open its page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="full">
+<figure class="sky" id="sky">
+  <img id="solar-img" src="assets/solar-system.svg" width="960" height="540" usemap="#solar"
+       alt="Illustration of the Solar System: the Sun, eight planets, the asteroid belt and a comet. Each object links to its own page.">
+  <map name="solar" id="solar-map">
+    <area shape="circle" coords="30,270,110" href="objects/sun.html" alt="The Sun" data-id="sun">
+    <area shape="circle" coords="190,270,14" href="objects/mercury.html" alt="Mercury" data-id="mercury">
+    <area shape="circle" coords="245,270,17" href="objects/venus.html" alt="Venus" data-id="venus">
+    <area shape="circle" coords="305,270,18" href="objects/earth.html" alt="Earth" data-id="earth">
+    <area shape="circle" coords="365,270,15" href="objects/mars.html" alt="Mars" data-id="mars">
+    <area shape="poly" coords="370,4,410,64,438,129,456,199,462,270,456,341,438,411,410,476,370,536,339,511,374,457,401,398,417,335,422,270,417,205,401,142,374,83,339,29" href="objects/asteroids.html" alt="Asteroid belt" data-id="asteroids">
+    <area shape="circle" coords="540,270,44" href="objects/jupiter.html" alt="Jupiter" data-id="jupiter">
+    <area shape="rect" coords="609,236,741,304" href="objects/saturn.html" alt="Saturn" data-id="saturn">
+    <area shape="circle" coords="795,270,27" href="objects/uranus.html" alt="Uranus" data-id="uranus">
+    <area shape="circle" coords="885,270,26" href="objects/neptune.html" alt="Neptune" data-id="neptune">
+    <area shape="poly" coords="751,108,746,88,926,39,934,70" href="objects/comet.html" alt="Comet" data-id="comet">
+  </map>
+  <svg class="overlay" viewBox="0 0 960 540" aria-hidden="true" focusable="false">
+    <circle class="hs" data-id="sun" cx="30" cy="270" r="110"/>
+    <circle class="hs" data-id="mercury" cx="190" cy="270" r="14"/>
+    <circle class="hs" data-id="venus" cx="245" cy="270" r="17"/>
+    <circle class="hs" data-id="earth" cx="305" cy="270" r="18"/>
+    <circle class="hs" data-id="mars" cx="365" cy="270" r="15"/>
+    <polygon class="hs" data-id="asteroids" points="370,4 410,64 438,129 456,199 462,270 456,341 438,411 410,476 370,536 339,511 374,457 401,398 417,335 422,270 417,205 401,142 374,83 339,29"/>
+    <circle class="hs" data-id="jupiter" cx="540" cy="270" r="44"/>
+    <rect class="hs" data-id="saturn" x="609" y="236" width="132" height="68"/>
+    <circle class="hs" data-id="uranus" cx="795" cy="270" r="27"/>
+    <circle class="hs" data-id="neptune" cx="885" cy="270" r="26"/>
+    <polygon class="hs" data-id="comet" points="751,108 746,88 926,39 934,70"/>
+  </svg>
+</figure>
+<nav class="controls" aria-label="Demo controls">
+  <label class="switch"><input type="checkbox" id="show"> <span>Show areas</span></label>
+  <a class="btn" href="pitfall.html">Resize pitfall →</a>
+</nav>
+<script src="script.js"></script>
+</body>
+</html>

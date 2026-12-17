@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth: HTML map tag demo</title>
+<meta name="description" content="Earth facts, opened from an HTML image map area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<main class="object">
+  <div class="wrap">
+    <a class="back" href="../index.html">← Back to the Solar System</a>
+    <article class="obj">
+      <figure class="obj-img"><img src="../assets/objects/earth.svg" width="600" height="600" alt="Illustration of Earth"></figure>
+      <div class="obj-text">
+        <p class="kicker">Rocky planet</p>
+        <h1>Earth</h1>
+        <p class="lead">The only world known to host life.</p>
+        <dl class="stats">
+          <div><dt>Distance from the Sun</dt><dd>1 AU, about 150 million km</dd></div>
+          <div><dt>Diameter</dt><dd>12,742 km</dd></div>
+          <div><dt>Day</dt><dd>24 hours</dd></div>
+          <div><dt>Year</dt><dd>365.25 days</dd></div>
+        </dl>
+        <p>About 71% of the surface is covered by ocean.</p>
+        <p>Its one large Moon helps keep Earth's tilt steady, which keeps the seasons stable over long periods.</p>
+        <div class="via">
+          <p>You got here by clicking this <code>&lt;area&gt;</code>, a <strong>circle</strong>. No JavaScript involved.</p>
+          <pre><code>&lt;area shape="circle" coords="305,270,18"
+      href="objects/earth.html" alt="Earth"&gt;</code></pre>
+        </div>
+        <nav class="pager" aria-label="Other objects">
+          <a href="venus.html">← Venus</a>
+          <a href="mars.html">Mars →</a>
+        </nav>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

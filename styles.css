@@ -1,0 +1,445 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d1c;
+  --panel: #171b3a;
+  --line: #2a3062;
+  --ink: #eef0ff;
+  --muted: #aab0d8;
+  --accent: #5ce1e6;
+  --sun: #ffc53d;
+  --bad: #ff6b6b;
+  --good: #7ee787;
+  --head: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+a {
+  color: var(--accent);
+}
+code,
+pre {
+  font-family: var(--mono);
+}
+code {
+  font-size: 0.9em;
+  color: #ffd98a;
+  overflow-wrap: anywhere;
+}
+h1,
+h2 {
+  font-family: var(--head);
+  line-height: 1.08;
+  margin: 0 0 0.4em;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 52px);
+}
+h1 code {
+  color: var(--accent);
+  font-size: 0.92em;
+}
+h2 {
+  font-size: 20px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.lead {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 68ch;
+  margin: 0 0 24px;
+}
+
+/* map page: the image fills the window, keeping its 16:9 shape so coords stay valid.
+   It is pinned to the left edge so the Sun, which the image crops on purpose, always touches the window side. */
+figure {
+  margin: 0;
+}
+body.full {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg) url(assets/stars.svg);
+}
+.sky {
+  background: transparent;
+}
+@media (max-aspect-ratio: 16/9) {
+  .sky img {
+    -webkit-mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000);
+    mask-image: linear-gradient(#0000, #000 7%, #000 93%, #0000);
+  }
+}
+.sky,
+.test {
+  position: relative;
+  line-height: 0;
+}
+.test {
+  background: var(--bg);
+}
+.sky {
+  width: min(100vw, calc(100dvh * 16 / 9));
+}
+.test {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.sky img,
+.test img,
+.test svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.show .overlay .hs {
+  stroke: var(--accent);
+  stroke-dasharray: 6 5;
+  fill: rgba(92, 225, 230, 0.1);
+}
+.controls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 6px 6px 6px 14px;
+  background: rgba(23, 27, 58, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 600;
+}
+.switch input {
+  appearance: none;
+  width: 46px;
+  height: 26px;
+  border-radius: 13px;
+  background: #2a3062;
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: background 0.2s;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.2s;
+}
+.switch input:checked {
+  background: var(--accent);
+}
+.switch input:checked::after {
+  transform: translateX(20px);
+  background: var(--bg);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover {
+  background: #8beef1;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.overlay .hs {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.5;
+  transition:
+    fill 0.15s,
+    stroke 0.15s;
+}
+.overlay .hs.hot {
+  stroke: var(--accent);
+  fill: rgba(92, 225, 230, 0.2);
+}
+
+/* object pages */
+.object {
+  padding: 20px 0 56px;
+}
+.back {
+  display: inline-block;
+  padding: 10px 0;
+  margin-bottom: 16px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.obj {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+@media (max-width: 800px) {
+  .obj {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+.obj-img {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  line-height: 0;
+}
+.obj-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.kicker {
+  margin: 0 0 6px;
+  color: var(--sun);
+  font-weight: 600;
+}
+.obj-text p {
+  max-width: 60ch;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 20px;
+}
+.stats div {
+  background: var(--panel);
+  padding: 12px 14px;
+}
+.stats dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.stats dd {
+  margin: 0;
+  font: 600 18px var(--head);
+}
+.via {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+.via p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.via pre {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+.pager a {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+/* pitfall page */
+.pitfall {
+  padding: 20px 0 56px;
+}
+.slider {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-weight: 600;
+}
+.slider output {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+input[type="range"] {
+  width: 100%;
+  max-width: 520px;
+  accent-color: var(--accent);
+  height: 44px;
+  margin: 0 0 20px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.compare h2 {
+  font-size: 17px;
+}
+.bad {
+  color: var(--bad);
+}
+.good {
+  color: var(--good);
+}
+.overlay.fixed {
+  width: 960px;
+  height: 540px;
+  right: auto;
+  bottom: auto;
+}
+.overlay.fixed .hs {
+  stroke: var(--bad);
+  stroke-dasharray: 6 5;
+  fill: rgba(255, 107, 107, 0.1);
+}
+.overlay.fixed .hs.hot {
+  fill: rgba(255, 107, 107, 0.35);
+  stroke-dasharray: none;
+}
+.test .vs {
+  fill: rgba(126, 231, 135, 0.08);
+  stroke: var(--good);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+  cursor: pointer;
+}
+.test a:hover .vs,
+.test a:focus .vs {
+  fill: rgba(126, 231, 135, 0.3);
+  stroke-dasharray: none;
+}
+.test a:focus {
+  outline: none;
+}
+.pan {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 4px;
+}
+.swipe {
+  display: none;
+  font-size: 14px;
+  margin: -8px 0 16px;
+}
+@media (max-width: 999px) {
+  .swipe {
+    display: block;
+  }
+}
+.hit {
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.hit strong {
+  color: var(--ink);
+}
+.note {
+  color: var(--muted);
+  max-width: 70ch;
+}
+.sub {
+  margin-top: 40px;
+  font-size: 26px;
+}
+.traps {
+  padding-left: 20px;
+  max-width: 80ch;
+}
+.traps li {
+  margin: 0 0 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* phones and portrait tablets: the image fills the screen height and scrolls sideways, starting at the Sun.
+   The figure is the scroller (not the page), so mobile browsers don't zoom out the whole page. */
+@media (max-aspect-ratio: 3/4) {
+  .sky {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+  }
+  .sky img,
+  .sky .overlay {
+    width: calc(100dvh * 16 / 9);
+    height: 100dvh;
+    max-width: none;
+  }
+  .sky .overlay {
+    right: auto;
+    bottom: auto;
+  }
+  .sky img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
